@@ -1,1 +1,108 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vevve ha...</title>
+    <!-- Font stile Spotify (Montserrat / Circular) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ffffff; /* Sfondo completamente bianco */
+            color: #000000;            /* Scritta nera */
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+        }
+
+        .text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: -0.5px;
+        }
+
+        .subtext {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-top: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        @media (max-width: 600px) {
+            .text, .subtext {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="text">
+            vevve ha: <span id="counter">caricamento...</span>
+        </div>
+        <div class="subtext">
+            ti amo 💙
+        </div>
+    </div>
+
+    <script>
+        // Data di partenza: 31 Agosto 2006 alle ore 19:45:00
+        // Nota: In JavaScript i mesi partono da 0 (0 = Gennaio, 7 = Agosto)
+        const startDate = new Date(2006, 7, 31, 19, 45, 0);
+
+        function updateCounter() {
+            const now = new Date();
+
+            let years = now.getFullYear() - startDate.getFullYear();
+            
+            // Calcola la data esatta dell'ultimo compleanno/anniversario
+            let pastDate = new Date(startDate);
+            pastDate.setFullYear(startDate.getFullYear() + years);
+
+            // Se la data odierna è precedente al 31 agosto di quest'anno, scala 1 anno
+            if (now < pastDate) {
+                years--;
+                pastDate.setFullYear(startDate.getFullYear() + years);
+            }
+
+            // Calcolo differenza in millisecondi
+            let diffMs = now - pastDate;
+
+            // Calcolo di giorni, ore, minuti e secondi
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diffMs % (1000 * 60)) / 1000);
+
+            // Testo continuo
+            const counterText = `${years} anni, ${days} giorni, ${hours} ore, ${minutes} minuti e ${seconds} secondi`;
+
+            document.getElementById('counter').innerText = counterText;
+        }
+
+        // Esegue subito la funzione e la aggiorna ogni secondo (1000 ms)
+        updateCounter();
+        setInterval(updateCounter, 1000);
+    </script>
+
+</body>
+</html>
